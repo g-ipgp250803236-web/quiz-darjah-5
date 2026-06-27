@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Bahasa Melayu Darjah 5</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap');
+
+  :root {
+    --merah: #C0392B;
+    --hijau: #1A7A4A;
+    --biru: #1565C0;
+    --kuning: #F5A623;
+    --bg: #F7F3EE;
+    --putih: #FFFFFF;
+    --arang: #1C1C1C;
+    --kelabu: #6B7280;
+    --betul: #D4EDDA;
+    --salah: #F8D7DA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--arang);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--merah);
+    color: white;
+    padding: 24px 20px 20px;
+    text-align: center;
+  }
+
+  header .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  header .subtitle {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 6px;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+    height: 6px;
+    margin: 14px auto 0;
+    max-width: 320px;
+  }
+
+  .progress-bar-fill {
+    background: var(--kuning);
+    height: 6px;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .score-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+
+  /* Section headers */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 14px;
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-ref {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.6;
+    margin-top: 1px;
+  }
+
+  .s1 .section-icon { background: #FFF3CD; }
+  .s1 .section-title { color: #856404; }
+  .s2 .section-icon { background: #D1ECF1; }
+  .s2 .section-title { color: #0C5460; }
+  .s3 .section-icon { background: #D4EDDA; }
+  .s3 .section-title { color: #155724; }
+  .s4 .section-icon { background: #F8D7DA; }
+  .s4 .section-title { color: #721C24; }
+
+  /* Question card */
+  .q-card {
+    background: var(--putih);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-left: 4px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .q-card.answered-correct { border-color: #28a745; }
+  .q-card.answered-wrong { border-color: #dc3545; }
+
+  .q-num {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--kelabu);
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    color: var(--arang);
+  }
+
+  .q-hint {
+    font-size: 12px;
+    color: var(--kelabu);
+    font-style: italic;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #F0F4FF;
+    border-radius: 8px;
+    line-height: 1.4;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: #F9FAFB;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--arang);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #EEF2FF;
+    border-color: #6366F1;
+    color: #3730A3;
+  }
+
+  .opt-btn .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: var(--betul);
+    border-color: #28a745;
+    color: #155724;
+  }
+
+  .opt-btn.correct .opt-letter { background: #28a745; color: white; }
+
+  .opt-btn.wrong {
+    background: var(--salah);
+    border-color: #dc3545;
+    color: #721C24;
+  }
+
+  .opt-btn.wrong .opt-letter { background: #dc3545; color: white; }
+
+  .opt-btn:disabled { cursor: default; }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .feedback.correct { background: #D4EDDA; color: #155724; display: block; }
+  .feedback.wrong { background: #F8D7DA; color: #721C24; display: block; }
+
+  /* Fill in the blank */
+  .fill-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .fill-input {
+    border: 2px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    width: 160px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .fill-input:focus { border-color: #6366F1; }
+  .fill-input.correct-input { border-color: #28a745; background: #D4EDDA; }
+  .fill-input.wrong-input { border-color: #dc3545; background: #F8D7DA; }
+
+  .check-btn {
+    background: var(--biru);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .check-btn:hover:not(:disabled) { background: #0D47A1; }
+  .check-btn:disabled { background: #9CA3AF; cursor: default; }
+
+  /* Result panel */
+  #result-panel {
+    display: none;
+    background: white;
+    border-radius: 16px;
+    padding: 30px 24px;
+    text-align: center;
+    margin-top: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  #result-panel h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  #result-panel .grade {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 16px 0 8px;
+  }
+
+  #result-panel p {
+    font-size: 14px;
+    color: var(--kelabu);
+    margin-bottom: 20px;
+  }
+
+  .restart-btn {
+    background: var(--merah);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 32px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .restart-btn:hover { background: #A93226; }
+
+  .divider {
+    height: 1px;
+    background: #E5E7EB;
+    margin: 6px 0 18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Bahasa Melayu · Darjah 5 · Unit 8</div>
+  <h1>Quiz: Awasi Langkahmu</h1>
+  <div class="subtitle">Keselamatan Jalan Raya & Kehidupan Harian</div>
+  <div class="score-badge">Markah: <span id="live-score">0</span> / <span id="live-total">0</span></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-bar"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- SECTION 1: Mendengar & Bertutur -->
+  <div class="section-header s1">
+    <div class="section-icon">🎧</div>
+    <div>
+      <div class="section-title">Kemahiran Mendengar & Bertutur</div>
+      <div class="section-ref">Muka Surat 55 — Peka Sentiasa: Sayangi Basikal, Sayangi Dirimu</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q1">
+    <div class="q-num">Soalan 1</div>
+    <div class="q-text">Apakah nama kempen yang diadakan oleh Kelab Keselamatan Jalan Raya SK Seri Damai?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q1','A')"><span class="opt-letter">A</span> Kempen Keselamatan Eskalator</button>
+      <button class="opt-btn" onclick="answer(this,'q1','B')"><span class="opt-letter">B</span> Kempen Penunggang Selamat</button>
+      <button class="opt-btn" onclick="answer(this,'q1','C')"><span class="opt-letter">C</span> Kempen Jaga Diri di Jalan Raya</button>
+      <button class="opt-btn" onclick="answer(this,'q1','D')"><span class="opt-letter">D</span> Kempen Basikal Cergas</button>
+    </div>
+    <div class="feedback" id="fb-q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q2">
+    <div class="q-num">Soalan 2</div>
+    <div class="q-text">Berdasarkan poster "Sayangi Basikal, Sayangi Dirimu", apakah yang perlu dilakukan pada brek basikal?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q2','A')"><span class="opt-letter">A</span> Periksa brek dan pastikan ia berfungsi dengan baiknya</button>
+      <button class="opt-btn" onclick="answer(this,'q2','B')"><span class="opt-letter">B</span> Gantikan brek dengan yang baru setiap bulan</button>
+      <button class="opt-btn" onclick="answer(this,'q2','C')"><span class="opt-letter">C</span> Biarkan brek jika basikal masih boleh berjalan</button>
+      <button class="opt-btn" onclick="answer(this,'q2','D')"><span class="opt-letter">D</span> Pasang brek tambahan di hadapan sahaja</button>
+    </div>
+    <div class="feedback" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q3">
+    <div class="q-num">Soalan 3</div>
+    <div class="q-text">Mengapakah minyak pelincir perlu diletakkan pada rantai basikal?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q3','A')"><span class="opt-letter">A</span> Supaya basikal kelihatan cantik dan bersih</button>
+      <button class="opt-btn" onclick="answer(this,'q3','B')"><span class="opt-letter">B</span> Supaya rantai basikal tidak berkarat dan berfungsi dengan lancar</button>
+      <button class="opt-btn" onclick="answer(this,'q3','C')"><span class="opt-letter">C</span> Supaya basikal dapat bergerak lebih laju</button>
+      <button class="opt-btn" onclick="answer(this,'q3','D')"><span class="opt-letter">D</span> Supaya rantai tidak mudah putus ketika berlumba</button>
+    </div>
+    <div class="feedback" id="fb-q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q4">
+    <div class="q-num">Soalan 4</div>
+    <div class="q-text">Dalam perbualan antara Afifi dan Tinesh, apakah soalan yang dikemukakan oleh Tinesh?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q4','A')"><span class="opt-letter">A</span> Bagaimanakah kita dapat memastikan basikal dalam keadaan baik?</button>
+      <button class="opt-btn" onclick="answer(this,'q4','B')"><span class="opt-letter">B</span> Mengapakah kita perlu meletakkan minyak pelincir pada rantai basikal?</button>
+      <button class="opt-btn" onclick="answer(this,'q4','C')"><span class="opt-letter">C</span> Apakah yang akan terjadi jika semua komponen itu tidak disenggara secara baik?</button>
+      <button class="opt-btn" onclick="answer(this,'q4','D')"><span class="opt-letter">D</span> Di manakah kita boleh membeli minyak pelincir basikal?</button>
+    </div>
+    <div class="feedback" id="fb-q4"></div>
+  </div>
+
+  <!-- SECTION 2: Membaca -->
+  <div class="section-header s2">
+    <div class="section-icon">📖</div>
+    <div>
+      <div class="section-title">Kemahiran Membaca</div>
+      <div class="section-ref">Muka Surat 49 — Keselamatan Makanan ketika Banjir</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q5">
+    <div class="q-num">Soalan 5</div>
+    <div class="q-text">Apakah tajuk notis peringatan yang dibaca oleh Afifi dan Kai Jun?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q5','A')"><span class="opt-letter">A</span> Bahagian Keselamatan Makanan ketika Banjir, Kementerian Kesihatan Malaysia</button>
+      <button class="opt-btn" onclick="answer(this,'q5','B')"><span class="opt-letter">B</span> Notis Peringatan Bahagian Keselamatan dan Kualiti Makanan, Kementerian Kesihatan Malaysia</button>
+      <button class="opt-btn" onclick="answer(this,'q5','C')"><span class="opt-letter">C</span> Panduan Keselamatan Semasa Banjir oleh Jabatan Kesihatan</button>
+      <button class="opt-btn" onclick="answer(this,'q5','D')"><span class="opt-letter">D</span> Maklumat Penting Keselamatan Awam Semasa Bencana</button>
+    </div>
+    <div class="feedback" id="fb-q5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q6">
+    <div class="q-num">Soalan 6</div>
+    <div class="q-text">Mengapakah makanan yang tersimpan dalam bekas yang tidak bertutup rapat perlu dielakkan semasa banjir?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q6','A')"><span class="opt-letter">A</span> Makanan tersebut mungkin sudah basi kerana terlalu lama disimpan</button>
+      <button class="opt-btn" onclick="answer(this,'q6','B')"><span class="opt-letter">B</span> Makanan tersebut dikhuatiri telah dicemari oleh haiwan pembawa bakteria atau virus seperti lalat, tikus dan lipas</button>
+      <button class="opt-btn" onclick="answer(this,'q6','C')"><span class="opt-letter">C</span> Makanan tersebut mungkin telah bercampur dengan racun serangga</button>
+      <button class="opt-btn" onclick="answer(this,'q6','D')"><span class="opt-letter">D</span> Makanan tersebut tidak boleh dimasak dengan sempurna</button>
+    </div>
+    <div class="feedback" id="fb-q6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q7">
+    <div class="q-num">Soalan 7</div>
+    <div class="q-text">Berapa lama minit minimum yang perlu kita redam peralatan makanan di dalam air panas sebelum digunakan semasa banjir?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q7','A')"><span class="opt-letter">A</span> 5 minit</button>
+      <button class="opt-btn" onclick="answer(this,'q7','B')"><span class="opt-letter">B</span> 10 minit</button>
+      <button class="opt-btn" onclick="answer(this,'q7','C')"><span class="opt-letter">C</span> 15 minit</button>
+      <button class="opt-btn" onclick="answer(this,'q7','D')"><span class="opt-letter">D</span> 20 minit</button>
+    </div>
+    <div class="feedback" id="fb-q7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q8">
+    <div class="q-num">Soalan 8</div>
+    <div class="q-text">Apakah tanda-tanda yang menunjukkan bahawa makanan di dalam tin mungkin tidak selamat dimakan?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q8','A')"><span class="opt-letter">A</span> Tin yang sudah kemik, bocor, berlubang, berkarat atau menggelembung</button>
+      <button class="opt-btn" onclick="answer(this,'q8','B')"><span class="opt-letter">B</span> Tin yang sudah lama disimpan melebihi tarikh luput</button>
+      <button class="opt-btn" onclick="answer(this,'q8','C')"><span class="opt-letter">C</span> Tin yang warnanya berubah menjadi gelap</button>
+      <button class="opt-btn" onclick="answer(this,'q8','D')"><span class="opt-letter">D</span> Tin yang labelnya sudah terkopek</button>
+    </div>
+    <div class="feedback" id="fb-q8"></div>
+  </div>
+
+  <!-- SECTION 3: Menulis -->
+  <div class="section-header s3">
+    <div class="section-icon">✏️</div>
+    <div>
+      <div class="section-title">Kemahiran Menulis</div>
+      <div class="section-ref">Muka Surat 58 — Keselamatan di Eskalator</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q9">
+    <div class="q-num">Soalan 9</div>
+    <div class="q-text">Apakah tajuk karangan yang ditulis oleh kumpulan Afifi dan kumpulan Kai Jun?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q9','A')"><span class="opt-letter">A</span> Keselamatan di Eskalator</button>
+      <button class="opt-btn" onclick="answer(this,'q9','B')"><span class="opt-letter">B</span> Utamakan Keselamatan</button>
+      <button class="opt-btn" onclick="answer(this,'q9','C')"><span class="opt-letter">C</span> Panduan Menggunakan Eskalator</button>
+      <button class="opt-btn" onclick="answer(this,'q9','D')"><span class="opt-letter">D</span> Bahaya Eskalator</button>
+    </div>
+    <div class="feedback" id="fb-q9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="q10">
+    <div class="q-num">Soalan 10</div>
+    <div class="q-text">Siapakah yang merasmikan Kempen Keselamatan di Eskalator di Pasar Raya Hemat?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q10','A')"><span class="opt-letter">A</span> Encik Abdul Rahim bin Yusof, Pengerusi Majlis Bandaraya</button>
+      <button class="opt-btn" onclick="answer(this,'q10','B')"><span class="opt-letter">B</span> Encik Abdul Karim bin Ishak, Ketua Balai Bomba dan Penyelamat Johor Bahru</button>
+      <button class="opt-btn" onclick="answer(this,'q10','C')"><span class="opt-letter">C</span> Puan Siti Hajar binti Mahmud, Pengurus Pasar Raya Hemat</button>
+      <button class="opt-btn" onclick="answer(this,'q10','D')"><span class="opt-letter">D</span> Tuan Haji Zulkifli, Pegawai Kesihatan Daerah</button>
+    </div>
+    <div class="feedback" id="fb-q10"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" id="q11">
+    <div class="q-num">Soalan 11</div>
+    <div class="q-text">Dalam rangka karangan berita, bahagian manakah yang menunjukkan maklumat tentang nama tempat, tarikh, dan tanda koma?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q11','A')"><span class="opt-letter">A</span> Pendahuluan</button>
+      <button class="opt-btn" onclick="answer(this,'q11','B')"><span class="opt-letter">B</span> Isi berita</button>
+      <button class="opt-btn" onclick="answer(this,'q11','C')"><span class="opt-letter">C</span> Kepala berita (bahagian b, c, d)</button>
+      <button class="opt-btn" onclick="answer(this,'q11','D')"><span class="opt-letter">D</span> Penutup</button>
+    </div>
+    <div class="feedback" id="fb-q11"></div>
+  </div>
+
+  <!-- Q12 — Fill in blank -->
+  <div class="q-card" id="q12">
+    <div class="q-num">Soalan 12 — Isi Tempat Kosong</div>
+    <div class="q-text">Pengguna eskalator mestilah _______ panduan penggunaan dan _______ garisan sempadan tangga.</div>
+    <div class="q-hint">💡 Petunjuk: Lihat bahagian "Isi 2" dalam rangka karangan muka surat 58.</div>
+    <div class="fill-wrap">
+      <input class="fill-input" id="fill-q12a" placeholder="Perkataan 1" />
+      <input class="fill-input" id="fill-q12b" placeholder="Perkataan 2" />
+      <button class="check-btn" onclick="checkFill()">Semak</button>
+    </div>
+    <div class="feedback" id="fb-q12"></div>
+  </div>
+
+  <!-- SECTION 4: Tatabahasa -->
+  <div class="section-header s4">
+    <div class="section-icon">📝</div>
+    <div>
+      <div class="section-title">Tatabahasa</div>
+      <div class="section-ref">Muka Surat 61 — Kata Penguat (Waspada Memandu)</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- Q13 -->
+  <div class="q-card" id="q13">
+    <div class="q-num">Soalan 13</div>
+    <div class="q-text">Apakah yang dimaksudkan dengan kata penguat?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q13','A')"><span class="opt-letter">A</span> Kata yang menerangkan kata kerja dalam ayat</button>
+      <button class="opt-btn" onclick="answer(this,'q13','B')"><span class="opt-letter">B</span> Kata yang menguatkan maksud kata adjektif atau frasa adjektif</button>
+      <button class="opt-btn" onclick="answer(this,'q13','C')"><span class="opt-letter">C</span> Kata yang digunakan untuk menyambung dua ayat</button>
+      <button class="opt-btn" onclick="answer(this,'q13','D')"><span class="opt-letter">D</span> Kata yang menggantikan nama seseorang dalam ayat</button>
+    </div>
+    <div class="feedback" id="fb-q13"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" id="q14">
+    <div class="q-num">Soalan 14</div>
+    <div class="q-text">Dalam ayat "Encik Nazri memandu kereta dengan <u>agak</u> perlahan", apakah jenis kata penguat yang digunakan?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q14','A')"><span class="opt-letter">A</span> Kata penguat belakang</button>
+      <button class="opt-btn" onclick="answer(this,'q14','B')"><span class="opt-letter">B</span> Kata penguat bebas</button>
+      <button class="opt-btn" onclick="answer(this,'q14','C')"><span class="opt-letter">C</span> Kata penguat hadapan</button>
+      <button class="opt-btn" onclick="answer(this,'q14','D')"><span class="opt-letter">D</span> Kata penguat ganda</button>
+    </div>
+    <div class="feedback" id="fb-q14"></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" id="q15">
+    <div class="q-num">Soalan 15</div>
+    <div class="q-text">Antara berikut, manakah yang merupakan contoh kata penguat belakang?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q15','A')"><span class="opt-letter">A</span> terlalu, paling, agak</button>
+      <button class="opt-btn" onclick="answer(this,'q15','B')"><span class="opt-letter">B</span> amat, sangat, sungguh</button>
+      <button class="opt-btn" onclick="answer(this,'q15','C')"><span class="opt-letter">C</span> sekali, benar, nian dan betul</button>
+      <button class="opt-btn" onclick="answer(this,'q15','D')"><span class="opt-letter">D</span> cukup, kurang, lebih</button>
+    </div>
+    <div class="feedback" id="fb-q15"></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" id="q16">
+    <div class="q-num">Soalan 16</div>
+    <div class="q-text">Dalam petikan "Waspada Memandu", kata penguat manakah yang digunakan dalam ayat: "Di dalam kereta, Afifi terasa sejuk <u>betul</u> dan sunyi <u>benar</u>"?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q16','A')"><span class="opt-letter">A</span> Kata penguat hadapan</button>
+      <button class="opt-btn" onclick="answer(this,'q16','B')"><span class="opt-letter">B</span> Kata penguat bebas</button>
+      <button class="opt-btn" onclick="answer(this,'q16','C')"><span class="opt-letter">C</span> Kata penguat belakang</button>
+      <button class="opt-btn" onclick="answer(this,'q16','D')"><span class="opt-letter">D</span> Kata penguat hadapan dan belakang</button>
+    </div>
+    <div class="feedback" id="fb-q16"></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" id="q17">
+    <div class="q-num">Soalan 17</div>
+    <div class="q-text">Kata penguat bebas ialah kata yang boleh terletak di hadapan atau di belakang frasa adjektif. Antara berikut, manakah contoh kata penguat bebas?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q17','A')"><span class="opt-letter">A</span> terlalu dan paling</button>
+      <button class="opt-btn" onclick="answer(this,'q17','B')"><span class="opt-letter">B</span> sekali dan benar</button>
+      <button class="opt-btn" onclick="answer(this,'q17','C')"><span class="opt-letter">C</span> amat dan sangat</button>
+      <button class="opt-btn" onclick="answer(this,'q17','D')"><span class="opt-letter">D</span> kurang dan cukup</button>
+    </div>
+    <div class="feedback" id="fb-q17"></div>
+  </div>
+
+  <!-- Result Panel -->
+  <div id="result-panel">
+    <div style="font-size:48px; margin-bottom:8px;">🏆</div>
+    <h2>Quiz Selesai!</h2>
+    <div class="grade" id="final-grade">-</div>
+    <p id="final-msg">Tahniah atas usaha kamu!</p>
+    <p style="font-size:13px; color:#6B7280; margin-bottom:20px;" id="final-detail"></p>
+    <button class="restart-btn" onclick="restart()">Cuba Lagi 🔄</button>
+  </div>
+
+</main>
+
+<script>
+  const answers = {
+    q1: 'B', q2: 'A', q3: 'B', q4: 'C',
+    q5: 'B', q6: 'B', q7: 'C', q8: 'A',
+    q9: 'A', q10: 'B', q11: 'C',
+    q13: 'B', q14: 'C', q15: 'C', q16: 'C', q17: 'C'
+  };
+
+  const explanations = {
+    q1: '✅ Kelab Keselamatan Jalan Raya SK Seri Damai mengadakan Kempen Penunggang Selamat seperti yang dinyatakan dalam muka surat 55.',
+    q2: '✅ Poster "Sayangi Basikal, Sayangi Dirimu" menjelaskan bahawa brek perlu diperiksa dan dipastikan berfungsi dengan baiknya.',
+    q3: '✅ Minyak pelincir diletakkan pada rantai basikal supaya rantai tidak berkarat dan bergerak dengan lancar.',
+    q4: '✅ Tinesh mengemukakan soalan tentang apa yang akan terjadi jika semua komponen basikal tidak disenggara secara baik.',
+    q5: '✅ Tajuk penuh notis ialah "Notis Peringatan Bahagian Keselamatan dan Kualiti Makanan, Kementerian Kesihatan Malaysia".',
+    q6: '✅ Makanan dalam bekas tidak bertutup dikhuatiri telah dicemari oleh haiwan pembawa bakteria atau virus seperti lalat, tikus dan lipas.',
+    q7: '✅ Berdasarkan notis, peralatan makanan perlu direndam sekurang-kurangnya 15 minit di dalam air panas.',
+    q8: '✅ Tin yang sudah kemik, bocor, berlubang, berkarat atau menggelembung adalah tanda bahaya bahawa makanan di dalamnya telah berubah.',
+    q9: '✅ Tajuk karangan yang ditulis ialah "Keselamatan di Eskalator" seperti yang tertera dalam rangka karangan.',
+    q10: '✅ Kempen ini dirasmikan oleh Encik Abdul Karim bin Ishak, Ketua Balai Bomba dan Penyelamat Johor Bahru.',
+    q11: '✅ Bahagian b (nama tempat), c (tanda koma), dan d (tarikh) semuanya berada dalam bahagian kepala/pendahuluan berita.',
+    q13: '✅ Kata penguat ialah kata yang menguatkan maksud kata adjektif atau frasa adjektif.',
+    q14: '✅ "Agak" ialah kata penguat hadapan kerana letaknya di hadapan frasa adjektif. Contoh lain: terlalu, paling, cukup, kurang.',
+    q15: '✅ Kata penguat belakang ialah kata yang letaknya di belakang frasa adjektif. Contoh: sekali, benar, nian dan betul.',
+    q16: '✅ "Betul" dan "benar" ialah kata penguat belakang kerana letaknya selepas kata adjektif.',
+    q17: '✅ "Amat" dan "sangat" ialah kata penguat bebas kerana boleh terletak di hadapan atau di belakang frasa adjektif.'
+  };
+
+  const wrongMsg = {
+    q1: '❌ Jawapan betul: B — Kempen Penunggang Selamat.',
+    q2: '❌ Jawapan betul: A — Periksa brek dan pastikan ia berfungsi dengan baiknya.',
+    q3: '❌ Jawapan betul: B — Supaya rantai tidak berkarat dan berfungsi dengan lancar.',
+    q4: '❌ Jawapan betul: C — "Apakah yang akan terjadi jika semua komponen itu tidak disenggara secara baik?"',
+    q5: '❌ Jawapan betul: B — Notis Peringatan Bahagian Keselamatan dan Kualiti Makanan, Kementerian Kesihatan Malaysia.',
+    q6: '❌ Jawapan betul: B — Dikhuatiri dicemari haiwan pembawa bakteria atau virus seperti lalat, tikus dan lipas.',
+    q7: '❌ Jawapan betul: C — 15 minit sekurang-kurangnya.',
+    q8: '❌ Jawapan betul: A — Tin yang kemik, bocor, berlubang, berkarat atau menggelembung.',
+    q9: '❌ Jawapan betul: A — Keselamatan di Eskalator.',
+    q10: '❌ Jawapan betul: B — Encik Abdul Karim bin Ishak, Ketua Balai Bomba dan Penyelamat Johor Bahru.',
+    q11: '❌ Jawapan betul: C — Nama tempat (b), tanda koma (c), dan tarikh (d) terletak dalam bahagian kepala berita.',
+    q13: '❌ Jawapan betul: B — Kata yang menguatkan maksud kata adjektif atau frasa adjektif.',
+    q14: '❌ Jawapan betul: C — "Agak" ialah kata penguat hadapan.',
+    q15: '❌ Jawapan betul: C — Kata penguat belakang: sekali, benar, nian dan betul.',
+    q16: '❌ Jawapan betul: C — "Betul" dan "benar" ialah kata penguat belakang.',
+    q17: '❌ Jawapan betul: C — "Amat" dan "sangat" ialah kata penguat bebas.'
+  };
+
+  let score = 0;
+  let answered = 0;
+  const TOTAL = 17;
+
+  function answer(btn, qId, chosen) {
+    const card = document.getElementById(qId);
+    if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+    const btns = card.querySelectorAll('.opt-btn');
+    btns.forEach(b => b.disabled = true);
+
+    const correct = answers[qId];
+    const fb = document.getElementById('fb-' + qId);
+
+    btns.forEach(b => {
+      const letter = b.querySelector('.opt-letter').textContent.trim();
+      if (letter === correct) b.classList.add('correct');
+    });
+
+    if (chosen === correct) {
+      btn.classList.add('correct');
+      card.classList.add('answered-correct');
+      fb.className = 'feedback correct';
+      fb.textContent = explanations[qId];
+      score++;
+    } else {
+      btn.classList.add('wrong');
+      card.classList.add('answered-wrong');
+      fb.className = 'feedback wrong';
+      fb.textContent = wrongMsg[qId];
+    }
+
+    answered++;
+    updateUI();
+    checkDone();
+  }
+
+  function checkFill() {
+    const a = document.getElementById('fill-q12a').value.trim().toLowerCase();
+    const b = document.getElementById('fill-q12b').value.trim().toLowerCase();
+    const fb = document.getElementById('fb-q12');
+    const btn = document.querySelector('#q12 .check-btn');
+    const card = document.getElementById('q12');
+
+    if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+    const correctA = ['patuhi', 'mematuhi'];
+    const correctB = ['patuhi', 'mematuhi'];
+
+    const aOk = correctA.includes(a);
+    const bOk = correctB.includes(b);
+
+    document.getElementById('fill-q12a').disabled = true;
+    document.getElementById('fill-q12b').disabled = true;
+    btn.disabled = true;
+
+    if (aOk && bOk) {
+      document.getElementById('fill-q12a').classList.add('correct-input');
+      document.getElementById('fill-q12b').classList.add('correct-input');
+      card.classList.add('answered-correct');
+      fb.className = 'feedback correct';
+      fb.textContent = '✅ Tepat! Pengguna mestilah mematuhi panduan penggunaan dan mematuhi garisan sempadan tangga.';
+      score++;
+    } else {
+      document.getElementById('fill-q12a').classList.add(aOk ? 'correct-input' : 'wrong-input');
+      document.getElementById('fill-q12b').classList.add(bOk ? 'correct-input' : 'wrong-input');
+      card.classList.add('answered-wrong');
+      fb.className = 'feedback wrong';
+      fb.textContent = '❌ Jawapan betul: "patuhi" dan "patuhi" — Pengguna mestilah mematuhi panduan penggunaan dan mematuhi garisan sempadan tangga.';
+    }
+
+    answered++;
+    updateUI();
+    checkDone();
+  }
+
+  function updateUI() {
+    document.getElementById('live-score').textContent = score;
+    document.getElementById('live-total').textContent = answered;
+    const pct = (answered / TOTAL) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }
+
+  function checkDone() {
+    if (answered < TOTAL) return;
+    setTimeout(() => {
+      const panel = document.getElementById('result-panel');
+      panel.style.display = 'block';
+      const pct = Math.round((score / TOTAL) * 100);
+      document.getElementById('final-grade').textContent = score + ' / ' + TOTAL;
+      document.getElementById('final-detail').textContent = 'Peratusan: ' + pct + '%';
+      
+      let msg, emoji;
+      if (pct >= 90) { msg = '🌟 Cemerlang! Kamu sungguh hebat!'; }
+      else if (pct >= 70) { msg = '👍 Bagus! Teruskan usaha kamu!'; }
+      else if (pct >= 50) { msg = '💪 Boleh buat lagi baik! Ulang kaji semula ya!'; }
+      else { msg = '📚 Jangan putus asa! Baca semula buku teks dan cuba lagi!'; }
+      
+      document.getElementById('final-msg').textContent = msg;
+      panel.scrollIntoView({ behavior: 'smooth' });
+    }, 600);
+  }
+
+  function restart() {
+    location.reload();
+  }
+</script>
+</body>
+</html>
